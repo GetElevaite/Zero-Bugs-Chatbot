@@ -1,12 +1,8 @@
 import React from 'react';
-import ChatInterface from '../components/Chat/ChatInterface';
+import SimpleChatInterface from '../components/Chat/SimpleChatInterface';
 
 const ChatPage = () => {
-  return (
-    <div className="h-screen">
-      <ChatInterface isWidget={false} />
-    </div>
-  );
+  return <SimpleChatInterface />;
 };
 
 export default ChatPage;
