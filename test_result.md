@@ -294,7 +294,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "All backend tasks completed successfully"
+    - "Homepage Experience - Layout and Navigation"
+    - "Chat Widget Functionality"
+    - "Full-Page Chat Interface"
+    - "Backend Integration and AI Responses"
+    - "UI/UX Quality and Responsiveness"
   stuck_tasks: []
   test_all: true
   test_priority: "high_first"
