@@ -25,7 +25,7 @@ const SimpleWidget = () => {
     <>
       {/* Widget Button */}
       {!isOpen && (
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className="fixed bottom-6 right-6 z-[9999]">
           <Button
             onClick={toggleWidget}
             className="h-14 w-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
@@ -37,7 +37,7 @@ const SimpleWidget = () => {
 
       {/* Widget Window */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className="fixed bottom-6 right-6 z-[9999]">
           <div className={`bg-white rounded-lg shadow-2xl border border-gray-200 transition-all duration-300 ${
             isMinimized ? 'w-80 h-16' : 'w-96 h-[600px]'
           }`}>
