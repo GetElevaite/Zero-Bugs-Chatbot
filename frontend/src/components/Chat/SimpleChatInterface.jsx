@@ -132,12 +132,12 @@ const SimpleChatInterface = () => {
               </p>
               
               <div className="grid gap-3 max-w-lg mx-auto">
-                <p className="text-sm font-medium text-gray-700 mb-2">Try asking:</p>
+                <p className="text-sm font-medium text-gray-700 mb-2 text-center">Try asking:</p>
                 {suggestedQuestions.map((question, index) => (
                   <button
                     key={index}
                     onClick={() => setMessage(question)}
-                    className="text-left p-3 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-200 rounded-lg transition-colors text-sm text-gray-700 hover:text-emerald-700"
+                    className="text-left p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all font-medium text-gray-700 hover:text-emerald-700"
                   >
                     {question}
                   </button>
