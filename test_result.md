@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the ZeroBugs chatbot backend API that I just implemented. Test Health Check, Chat Message, Knowledge Search, and Session Management endpoints."
+user_problem_statement: "Test the complete ZeroBugs chatbot frontend user experience now that it's fully integrated with the backend. Test homepage experience, full-page chat interface, chat widget functionality, backend integration verification, and UI/UX quality checks."
 
 backend:
   - task: "Health Check API Endpoint"
