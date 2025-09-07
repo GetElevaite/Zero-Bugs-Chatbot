@@ -180,11 +180,13 @@ const SimpleChatInterface = () => {
       {/* Header */}
       <div className="border-b border-gray-200 bg-white p-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center">
-            <Bot className="h-6 w-6 text-white" />
-          </div>
+          <img 
+            src="/zerobugs-horizontal-logo.png" 
+            alt="ZeroBugs" 
+            className="h-8 w-auto"
+          />
           <div>
-            <h1 className="text-lg font-semibold text-gray-900">ZeroBugs Assistant</h1>
+            <h1 className="text-lg font-semibold text-gray-900">AI Assistant</h1>
             <p className="text-sm text-gray-500">Expert guidance on chemical-free pest control</p>
           </div>
         </div>
