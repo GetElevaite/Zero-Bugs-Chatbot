@@ -3,15 +3,25 @@ import { Send, MessageSquare, Bot, User } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { ScrollArea } from '../ui/scroll-area';
-import { mockConversations, mockKnowledgeBase } from './mockData';
 import { useToast } from '../../hooks/use-toast';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const SimpleChatInterface = () => {
   const [message, setMessage] = useState('');
   const [conversations, setConversations] = useState([]);
+  const [currentSessionId, setCurrentSessionId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
   const { toast } = useToast();
+
+  // Generate session ID on component mount
+  useEffect(() => {
+    const sessionId = `session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    setCurrentSessionId(sessionId);
+  }, []);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -23,7 +33,7 @@ const SimpleChatInterface = () => {
 
   const handleSendMessage = async (e) => {
     e.preventDefault();
-    if (!message.trim()) return;
+    if (!message.trim() || !currentSessionId) return;
 
     const userMessage = {
       id: Date.now(),
@@ -33,34 +43,52 @@ const SimpleChatInterface = () => {
     };
 
     setConversations(prev => [...prev, userMessage]);
+    const currentMessage = message.trim();
     setMessage('');
     setIsLoading(true);
 
-    // Mock AI response - will be replaced with actual API call
-    setTimeout(() => {
-      const responses = [
-        "Thank you for your question about pest control. Based on our research:\n\n**ZeroBugs' Approach:**\nOur Four Pillars method provides safe, effective solutions:\n• Detoxification - Breaks down biofilms\n• Decontamination - Removes existing toxins  \n• Disinfection - Eliminates harmful microorganisms\n• Dehydration - Our 'Dry to Die' method\n\n**Safety First:**\nZeroBugs products are EPA 25(b) exempt and GRAS-certified, meaning they're safe for families and pets.\n\nWhat specific pest are you dealing with?",
-        
-        "I understand your concern about safe pest control. Here's what our research shows:\n\n**Traditional Pesticide Risks:**\nConventional pesticides can persist in homes for months, with 89.6% remaining active after 122 days (Source: *Pesticide Persistence Study*).\n\n**ZeroBugs Difference:**\nOur toxin-free approach eliminates pests through dehydration, not poisoning. This protects your family while being highly effective.\n\nWould you like to know more about our specific solutions?",
-
-        "Great question! Here's what makes ZeroBugs different:\n\n**The Problem with Traditional Methods:**\nMost pesticides contain toxic chemicals that linger in your home and can harm your family's health (Source: *Children's Health and Pesticide Exposure*).\n\n**Our Solution:**\nZeroBugs uses natural dehydration to eliminate pests safely. No toxins, no lingering chemicals, just effective pest control.\n\n**Why It Works:**\nOur method targets pests' biology without poisoning your environment.\n\nWhat other questions do you have about our approach?"
-      ];
+    try {
+      // Call actual backend API
+      const response = await axios.post(`${API}/chat/message`, {
+        message: currentMessage,
+        session_id: currentSessionId
+      });
 
       const aiResponse = {
-        id: Date.now() + 1,
-        message: responses[Math.floor(Math.random() * responses.length)],
-        timestamp: new Date().toISOString(),
-        isUser: false
+        id: response.data.id,
+        message: response.data.response,
+        timestamp: response.data.timestamp,
+        isUser: false,
+        sources: response.data.sources || []
       };
 
       setConversations(prev => [...prev, aiResponse]);
-      setIsLoading(false);
       
       toast({
         title: "Response generated",
         description: "Powered by ElevAIte | elevAIte.us",
       });
-    }, 1500);
+
+    } catch (error) {
+      console.error('Error sending message:', error);
+      const errorResponse = {
+        id: Date.now() + 1,
+        message: "I apologize, but I'm having trouble connecting right now. Please try again in a moment.",
+        timestamp: new Date().toISOString(),
+        isUser: false,
+        sources: []
+      };
+
+      setConversations(prev => [...prev, errorResponse]);
+      
+      toast({
+        title: "Connection Error",
+        description: "Please check your connection and try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const MessageBubble = ({ conv }) => (
@@ -86,6 +114,18 @@ const SimpleChatInterface = () => {
           <div className="whitespace-pre-line leading-relaxed">
             {conv.message}
           </div>
+          
+          {/* Show sources for AI responses */}
+          {!conv.isUser && conv.sources && conv.sources.length > 0 && (
+            <div className="mt-3 pt-3 border-t border-gray-200 text-xs">
+              <div className="text-gray-500 mb-1">Sources:</div>
+              {conv.sources.map((source, index) => (
+                <div key={index} className="text-gray-600">
+                  • {source.title}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
         <div className="text-xs text-gray-500 mt-1 px-1">
           {new Date(conv.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
