@@ -65,27 +65,27 @@ const HomePage = () => {
           <div className="bg-white rounded-lg border border-gray-200 p-8 max-w-2xl mx-auto">
             <h2 className="text-lg font-semibold text-gray-900 mb-6 text-center">What you can ask:</h2>
             <div className="grid gap-3">
-              <Link to="/chat" className="block">
+              <Link to="/chat?q=Is+ZeroBugs+safe+for+pets+and+children?" className="block">
                 <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
                   <p className="text-gray-700 group-hover:text-emerald-700 font-medium">Is ZeroBugs safe for pets and children?</p>
                 </div>
               </Link>
-              <Link to="/chat" className="block">
+              <Link to="/chat?q=How+does+chemical-free+pest+control+work?" className="block">
                 <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
                   <p className="text-gray-700 group-hover:text-emerald-700 font-medium">How does chemical-free pest control work?</p>
                 </div>
               </Link>
-              <Link to="/chat" className="block">
+              <Link to="/chat?q=What+pests+does+ZeroBugs+eliminate?" className="block">
                 <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
                   <p className="text-gray-700 group-hover:text-emerald-700 font-medium">What pests does ZeroBugs eliminate?</p>
                 </div>
               </Link>
-              <Link to="/chat" className="block">
+              <Link to="/chat?q=Why+avoid+traditional+pesticides?" className="block">
                 <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
                   <p className="text-gray-700 group-hover:text-emerald-700 font-medium">Why avoid traditional pesticides?</p>
                 </div>
               </Link>
-              <Link to="/chat" className="block">
+              <Link to="/chat?q=How+to+treat+specific+pest+problems+safely?" className="block">
                 <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
                   <p className="text-gray-700 group-hover:text-emerald-700 font-medium">How to treat specific pest problems safely?</p>
                 </div>
