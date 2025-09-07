@@ -76,6 +76,9 @@ const HomePage = () => {
               <li>• Why avoid traditional pesticides?</li>
               <li>• How to treat specific pest problems safely</li>
             </ul>
+            <div className="mt-6 pt-4 border-t border-gray-100 text-center">
+              <p className="text-sm text-gray-500">Powered by ElevAIte | <a href="https://elevAIte.us" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:text-emerald-700">elevAIte.us</a></p>
+            </div>
           </div>
         </div>
       </main>
