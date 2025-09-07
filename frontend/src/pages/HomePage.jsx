@@ -61,16 +61,36 @@ const HomePage = () => {
             </Link>
           </div>
 
-          {/* Quick Info */}
-          <div className="bg-white rounded-lg border border-gray-200 p-8 text-left max-w-2xl mx-auto">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">What you can ask:</h2>
-            <ul className="space-y-2 text-gray-600">
-              <li>• Is ZeroBugs safe for pets and children?</li>
-              <li>• How does chemical-free pest control work?</li>
-              <li>• What pests does ZeroBugs eliminate?</li>
-              <li>• Why avoid traditional pesticides?</li>
-              <li>• How to treat specific pest problems safely</li>
-            </ul>
+          {/* Sample Questions */}
+          <div className="bg-white rounded-lg border border-gray-200 p-8 max-w-2xl mx-auto">
+            <h2 className="text-lg font-semibold text-gray-900 mb-6 text-center">What you can ask:</h2>
+            <div className="grid gap-3">
+              <Link to="/chat" className="block">
+                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
+                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">Is ZeroBugs safe for pets and children?</p>
+                </div>
+              </Link>
+              <Link to="/chat" className="block">
+                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
+                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">How does chemical-free pest control work?</p>
+                </div>
+              </Link>
+              <Link to="/chat" className="block">
+                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
+                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">What pests does ZeroBugs eliminate?</p>
+                </div>
+              </Link>
+              <Link to="/chat" className="block">
+                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
+                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">Why avoid traditional pesticides?</p>
+                </div>
+              </Link>
+              <Link to="/chat" className="block">
+                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
+                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">How to treat specific pest problems safely?</p>
+                </div>
+              </Link>
+            </div>
             <div className="mt-6 pt-4 border-t border-gray-100 text-center">
               <p className="text-sm text-gray-500">Powered by ElevAIte | <a href="https://elevAIte.us" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:text-emerald-700">elevAIte.us</a></p>
             </div>
