@@ -41,8 +41,12 @@ const HomePage = () => {
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 py-16">
         <div className="text-center">
-          <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-8">
-            <MessageSquare className="h-10 w-10 text-emerald-600" />
+          <div className="flex justify-center mb-8">
+            <img 
+              src="/zerobugs-stacked-logo.png" 
+              alt="ZeroBugs" 
+              className="h-32 w-auto"
+            />
           </div>
           
           <h1 className="text-4xl font-bold text-gray-900 mb-6">
