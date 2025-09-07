@@ -58,7 +58,7 @@ const SimpleChatInterface = () => {
       
       toast({
         title: "Response generated",
-        description: "Based on ZeroBugs research and knowledge base",
+        description: "Powered by ElevAIte | elevAIte.us",
       });
     }, 1500);
   };
