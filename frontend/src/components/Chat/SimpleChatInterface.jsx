@@ -17,12 +17,21 @@ const SimpleChatInterface = () => {
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
   const { toast } = useToast();
+  const [searchParams] = useSearchParams();
 
   // Generate session ID on component mount
   useEffect(() => {
     const sessionId = `session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     setCurrentSessionId(sessionId);
   }, []);
+
+  // Check for URL parameter and populate input field
+  useEffect(() => {
+    const questionFromUrl = searchParams.get('q');
+    if (questionFromUrl) {
+      setMessage(decodeURIComponent(questionFromUrl.replace(/\+/g, ' ')));
+    }
+  }, [searchParams]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
