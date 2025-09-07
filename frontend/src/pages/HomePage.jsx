@@ -52,18 +52,13 @@ const HomePage = () => {
             Ask questions and receive expert guidance based on our research library.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+          <div className="flex justify-center mb-16">
             <Link to="/chat">
               <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4">
                 <MessageSquare className="h-5 w-5 mr-2" />
                 Start Chatting
               </Button>
             </Link>
-            <a href="https://zerobugs.com/blogs/reference-library" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" variant="outline" className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-4">
-                Browse Research Library
-              </Button>
-            </a>
           </div>
 
           {/* Quick Info */}
