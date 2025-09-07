@@ -44,11 +44,13 @@ const SimpleWidget = () => {
             {/* Widget Header */}
             <div className="bg-emerald-600 text-white p-3 rounded-t-lg flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center">
-                  <MessageSquare className="h-3 w-3" />
-                </div>
+                <img 
+                  src="/zerobugs-horizontal-logo.png" 
+                  alt="ZeroBugs" 
+                  className="h-4 w-auto brightness-0 invert"
+                />
                 <div>
-                  <h3 className="font-semibold text-sm">ZeroBugs Assistant</h3>
+                  <h3 className="font-semibold text-sm">AI Assistant</h3>
                   <p className="text-xs text-emerald-100">Ask about pest control</p>
                 </div>
               </div>
