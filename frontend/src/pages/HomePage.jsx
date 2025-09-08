@@ -50,59 +50,63 @@ const HomePage = () => {
           </div>
           
           <h1 className="text-4xl font-bold text-gray-900 mb-6">
-            ZeroBugs Expert Assistant
+            Welcome to Zero Bugs AI Assistant
           </h1>
           
           <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Get instant, science-backed answers about chemical-free pest control. 
-            Ask questions and receive expert guidance based on our research library.
+            Ask me anything about safe pest control—Zero Toxins, Zero Poisons, and proven ZeroBugs solutions.
           </p>
 
-          <div className="flex justify-center mb-16">
-            <Link to="/chat">
-              <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4">
-                <MessageSquare className="h-5 w-5 mr-2" />
-                Start Chatting
-              </Button>
-            </Link>
+          {/* Chat Input Box */}
+          <div className="max-w-2xl mx-auto mb-8">
+            <form className="flex gap-2">
+              <input
+                type="text"
+                placeholder="Ask about safe pest control solutions..."
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
+                id="homepage-chat-input"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors flex items-center"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+              </button>
+            </form>
           </div>
 
-          {/* Sample Questions */}
-          <div className="bg-white rounded-lg border border-gray-200 p-8 max-w-2xl mx-auto">
-            <h2 className="text-lg font-semibold text-gray-900 mb-6 text-center">What you can ask:</h2>
-            <div className="grid gap-3">
-              <Link to="/chat?q=Is+ZeroBugs+safe+for+pets+and+children%3F&auto=true" className="block">
-                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
-                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">Is ZeroBugs safe for pets and children?</p>
-                </div>
-              </Link>
-              <Link to="/chat?q=How+does+chemical-free+pest+control+work%3F&auto=true" className="block">
-                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
-                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">How does chemical-free pest control work?</p>
-                </div>
-              </Link>
-              <Link to="/chat?q=What+pests+does+ZeroBugs+eliminate%3F&auto=true" className="block">
-                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
-                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">What pests does ZeroBugs eliminate?</p>
-                </div>
-              </Link>
-              <Link to="/chat?q=Why+avoid+traditional+pesticides%3F&auto=true" className="block">
-                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
-                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">Why avoid traditional pesticides?</p>
-                </div>
-              </Link>
-              <Link to="/chat?q=How+to+treat+specific+pest+problems+safely%3F&auto=true" className="block">
-                <div className="p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all cursor-pointer group">
-                  <p className="text-gray-700 group-hover:text-emerald-700 font-medium">How to treat specific pest problems safely?</p>
-                </div>
-              </Link>
-            </div>
-            <div className="mt-6 pt-4 border-t border-gray-100 text-center">
-              <p className="text-sm text-gray-500">Powered by ElevAIte | <a href="https://elevAIte.us" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:text-emerald-700">elevAIte.us</a></p>
-            </div>
+          {/* Sample Questions - Horizontal Row */}
+          <div className="flex flex-wrap gap-3 justify-center max-w-4xl mx-auto mb-16">
+            <Link to="/chat?q=How+long+does+ZeroBugs+treatment+last%3F&auto=true" className="block">
+              <button className="px-4 py-2 bg-gray-100 hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all text-sm font-medium text-gray-700 hover:text-emerald-700">
+                How long does ZeroBugs treatment last?
+              </button>
+            </Link>
+            <Link to="/chat?q=Can+ZeroBugs+help+with+ant+problems%3F&auto=true" className="block">
+              <button className="px-4 py-2 bg-gray-100 hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all text-sm font-medium text-gray-700 hover:text-emerald-700">
+                Can ZeroBugs help with ant problems?
+              </button>
+            </Link>
+            <Link to="/chat?q=What+makes+ZeroBugs+different+from+sprays%3F&auto=true" className="block">
+              <button className="px-4 py-2 bg-gray-100 hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all text-sm font-medium text-gray-700 hover:text-emerald-700">
+                What makes ZeroBugs different from sprays?
+              </button>
+            </Link>
+            <Link to="/chat?q=Is+ZeroBugs+effective+against+bed+bugs%3F&auto=true" className="block">
+              <button className="px-4 py-2 bg-gray-100 hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all text-sm font-medium text-gray-700 hover:text-emerald-700">
+                Is ZeroBugs effective against bed bugs?
+              </button>
+            </Link>
           </div>
         </div>
       </main>
+
+      {/* Footer Branding */}
+      <div className="fixed bottom-4 right-4">
+        <p className="text-xs text-gray-500">Powered by ElevAIte</p>
+      </div>
 
       {/* Chat Widget */}
       <SimpleWidget />
