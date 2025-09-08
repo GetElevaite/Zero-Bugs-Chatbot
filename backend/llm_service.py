@@ -146,8 +146,8 @@ If the knowledge base doesn't contain specific information to answer the questio
                 "relevance_score": getattr(entry, 'relevance_score', 0.5)
             }
             
-            # Only include URL if it exists and is not a ZeroBugs internal reference
-            if entry.url and not entry.url.startswith('https://zerobugs.com/blogs/reference-library'):
+            # Always include URL if it exists
+            if entry.url:
                 source["url"] = entry.url
                 
             sources.append(source)
