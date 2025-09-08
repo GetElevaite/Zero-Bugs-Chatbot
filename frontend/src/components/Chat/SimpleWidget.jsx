@@ -44,7 +44,7 @@ const SimpleWidget = () => {
           }`}>
             {/* Widget Header */}
             <div className="bg-emerald-600 text-white p-3 rounded-t-lg flex items-center justify-between">
-              <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <a href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
                 <img 
                   src="/zerobugs-horizontal-logo.png" 
                   alt="ZeroBugs" 
@@ -54,7 +54,7 @@ const SimpleWidget = () => {
                   <h3 className="font-semibold text-sm">AI Assistant</h3>
                   <p className="text-xs text-emerald-100">Ask about pest control</p>
                 </div>
-              </Link>
+              </a>
               <div className="flex items-center gap-1">
                 <Button
                   onClick={minimizeWidget}
