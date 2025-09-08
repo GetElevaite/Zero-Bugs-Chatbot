@@ -381,6 +381,11 @@ const SimpleChatInterface = () => {
             </Button>
           </div>
         </form>
+        
+        {/* Footer Branding */}
+        <div className="text-right mt-2">
+          <p className="text-xs text-gray-500">Powered by ElevAIte</p>
+        </div>
       </div>
     </div>
   );
