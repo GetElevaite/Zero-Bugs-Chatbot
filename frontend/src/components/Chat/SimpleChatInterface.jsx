@@ -296,8 +296,9 @@ const SimpleChatInterface = () => {
                 {suggestedQuestions.map((question, index) => (
                   <button
                     key={index}
-                    onClick={() => setMessage(question)}
-                    className="text-left p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all font-medium text-gray-700 hover:text-emerald-700"
+                    onClick={() => handleSuggestedQuestionClick(question)}
+                    disabled={isLoading}
+                    className="text-left p-4 bg-gray-50 hover:bg-emerald-50 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all font-medium text-gray-700 hover:text-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {question}
                   </button>
