@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MessageSquare, X, Minimize2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '../ui/button';
 import SimpleChatInterface from './SimpleChatInterface';
 
