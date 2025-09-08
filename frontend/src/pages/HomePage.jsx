@@ -12,7 +12,8 @@ const HomePage = () => {
     e.preventDefault();
     if (inputValue.trim()) {
       const encodedQuestion = encodeURIComponent(inputValue.trim());
-      navigate(`/chat?q=${encodedQuestion}&auto=true`);
+      // Stay in same tab
+      window.location.href = `/chat?q=${encodedQuestion}&auto=true`;
     }
   };
   return (
