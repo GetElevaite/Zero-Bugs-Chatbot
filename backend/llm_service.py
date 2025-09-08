@@ -136,20 +136,21 @@ Please provide a helpful, educational response that:
 If the knowledge base doesn't contain specific information to answer the question, acknowledge this and provide general guidance aligned with ZeroBugs' Four Pillars approach and mission."""
 
     def _extract_sources(self, knowledge_entries: List[KnowledgeEntry]) -> List[Dict[str, Any]]:
-        """Extract source information for attribution"""
+        """Extract source information for attribution with actual article titles and URLs"""
         sources = []
         
         for entry in knowledge_entries:
+            # Use the actual entry title as the source title (not generic "Knowledge Base")
             source = {
-                "title": entry.title,
+                "title": entry.title,  # This is the actual article title
                 "type": entry.content_type,
                 "relevance_score": getattr(entry, 'relevance_score', 0.5)
             }
             
-            # Always include URL if it exists
+            # Include actual article URL if it exists
             if entry.url:
                 source["url"] = entry.url
-                
+            
             sources.append(source)
         
         # Sort by relevance score
