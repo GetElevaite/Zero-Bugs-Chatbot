@@ -5,6 +5,16 @@ import { Button } from '../components/ui/button';
 import SimpleWidget from '../components/Chat/SimpleWidget';
 
 const HomePage = () => {
+  const [inputValue, setInputValue] = useState('');
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (inputValue.trim()) {
+      const encodedQuestion = encodeURIComponent(inputValue.trim());
+      navigate(`/chat?q=${encodedQuestion}&auto=true`);
+    }
+  };
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
