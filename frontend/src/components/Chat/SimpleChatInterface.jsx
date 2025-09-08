@@ -274,15 +274,17 @@ const SimpleChatInterface = () => {
       {/* Header */}
       <div className="border-b border-gray-200 bg-white p-4">
         <div className="flex items-center gap-3">
-          <img 
-            src="/zerobugs-horizontal-logo.png" 
-            alt="ZeroBugs" 
-            className="h-8 w-auto"
-          />
-          <div>
-            <h1 className="text-lg font-semibold text-gray-900">AI Assistant</h1>
-            <p className="text-sm text-gray-500">Expert guidance on chemical-free pest control</p>
-          </div>
+          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <img 
+              src="/zerobugs-horizontal-logo.png" 
+              alt="ZeroBugs" 
+              className="h-8 w-auto cursor-pointer"
+            />
+            <div>
+              <h1 className="text-lg font-semibold text-gray-900">AI Assistant</h1>
+              <p className="text-sm text-gray-500">Expert guidance on chemical-free pest control</p>
+            </div>
+          </Link>
         </div>
       </div>
 
