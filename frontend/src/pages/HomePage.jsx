@@ -30,16 +30,6 @@ const HomePage = () => {
               />
               <span className="text-xl font-semibold text-gray-900">AI Assistant</span>
             </div>
-            <nav className="flex items-center gap-4">
-              <a 
-                href="https://zerobugs.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-gray-600 hover:text-gray-900 text-sm flex items-center gap-1"
-              >
-                ZeroBugs.com <ExternalLink className="h-3 w-3" />
-              </a>
-            </nav>
           </div>
         </div>
       </header>
