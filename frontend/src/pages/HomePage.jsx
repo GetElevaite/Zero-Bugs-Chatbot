@@ -38,11 +38,6 @@ const HomePage = () => {
               >
                 ZeroBugs.com <ExternalLink className="h-3 w-3" />
               </a>
-              <Link to="/chat">
-                <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">
-                  Open Chat
-                </Button>
-              </Link>
             </nav>
           </div>
         </div>
