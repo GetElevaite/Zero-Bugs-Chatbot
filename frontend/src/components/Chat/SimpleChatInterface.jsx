@@ -45,6 +45,14 @@ const SimpleChatInterface = () => {
     }
   }, [searchParams, currentSessionId]);
 
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [conversations]);
+
   const handleAutoSend = async (messageToSend) => {
     if (!messageToSend.trim() || !currentSessionId || isLoading) return;
 
@@ -103,17 +111,9 @@ const SimpleChatInterface = () => {
     }
   };
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [conversations]);
-
   const handleSendMessage = async (e) => {
     e.preventDefault();
-    if (!message.trim() || !currentSessionId) return;
+    if (!message.trim()) return;
 
     const userMessage = {
       id: Date.now(),

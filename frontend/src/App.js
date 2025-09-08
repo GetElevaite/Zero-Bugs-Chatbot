@@ -1,7 +1,8 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import SinglePageChat from "./components/Chat/SinglePageChat";
+import HomePage from "./pages/HomePage";
+import ChatPage from "./pages/ChatPage";
 import { Toaster } from "./components/ui/toaster";
 
 function App() {
@@ -9,8 +10,8 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<SinglePageChat />} />
-          <Route path="/chat" element={<SinglePageChat />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/chat" element={<ChatPage />} />
         </Routes>
         <Toaster />
       </BrowserRouter>
