@@ -49,26 +49,31 @@ class KnowledgeService:
         self.initial_faqs = [
             {
                 "title": "Is ZeroBugs safe for pets?",
+                "url": "https://zerobugs.com/pages/pet-safety",
                 "content": "Yes, ZeroBugs solutions are completely toxin-free and safe for pets. Our ingredients are EPA 25(b) exempt and generally recognized as safe (GRAS). Unlike traditional pesticides that can poison pets, our dehydration method poses no toxic risk.",
                 "summary": "ZeroBugs safety for pets - EPA 25(b) exempt and GRAS-certified."
             },
             {
                 "title": "How does ZeroBugs work differently from traditional pesticides?",
+                "url": "https://zerobugs.com/pages/how-it-works",
                 "content": "ZeroBugs uses our Four Pillars approach: Detoxification (breaking down biofilms), Decontamination (removing existing toxins), Disinfection (eliminating harmful microorganisms), and Dehydration (our 'Dry to Die' method). Instead of poisoning pests with chemicals, we safely dehydrate them.",
                 "summary": "Four Pillars approach: Detoxification, Decontamination, Disinfection, and Dehydration."
             },
             {
                 "title": "What pests does ZeroBugs control?",
+                "url": "https://zerobugs.com/collections/frontpage",
                 "content": "ZeroBugs effectively controls bed bugs, ants, cockroaches, and other common household pests using our chemical-free dehydration technology. Our method works on any pest that requires moisture to survive.",
                 "summary": "Effective against bed bugs, ants, cockroaches, and other household pests."
             },
             {
                 "title": "Why should I avoid traditional pesticides?",
+                "url": "https://zerobugs.com/blogs/reference-library/the-dangers-saturating-our-world",
                 "content": "Research shows traditional pesticides persist in homes for months (89.6% remain active after 122 days), are linked to serious health issues including Parkinson's disease, autism, cancer, and respiratory problems. They pose ongoing risks to your family's health.",
                 "summary": "Traditional pesticides persist in homes and are linked to serious health issues."
             },
             {
                 "title": "How long does ZeroBugs treatment last?",
+                "url": "https://zerobugs.com/pages/treatment-effectiveness",
                 "content": "ZeroBugs provides effective pest control without leaving toxic residues. Our treatment eliminates current pests and breaks the cycle, but doesn't leave harmful chemicals lingering in your home like traditional pesticides do.",
                 "summary": "Effective treatment without toxic residues or harmful chemical persistence."
             }
