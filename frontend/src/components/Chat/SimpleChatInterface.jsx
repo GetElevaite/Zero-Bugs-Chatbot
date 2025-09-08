@@ -308,7 +308,9 @@ const SimpleChatInterface = () => {
               </p>
               
               <div className="grid gap-3 max-w-lg mx-auto">
-                <p className="text-sm font-medium text-gray-700 mb-2 text-center">Try asking:</p>
+                <div className="text-center mb-4">
+                  <p className="text-sm text-gray-700">Welcome to Zero Bugs AI Assistant — Ask about safe pest control, Zero Toxins, Zero Poisons, and proven ZeroBugs solutions.</p>
+                </div>
                 {suggestedQuestions.map((question, index) => (
                   <button
                     key={index}
