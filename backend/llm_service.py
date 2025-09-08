@@ -140,20 +140,17 @@ If the knowledge base doesn't contain specific information to answer the questio
         sources = []
         
         for entry in knowledge_entries:
-            # Use the actual entry title as the source title (not generic "Knowledge Base")
-            source = {
-                "title": entry.title,  # This is the actual article title
-                "type": entry.content_type,
-                "relevance_score": getattr(entry, 'relevance_score', 0.5)
-            }
-            
-            # Include actual article URL if it exists
+            # Only include sources that have valid URLs
             if entry.url:
-                source["url"] = entry.url
-            
-            sources.append(source)
+                source = {
+                    "title": entry.title,  # This is the actual article title
+                    "type": entry.content_type,
+                    "url": entry.url,
+                    "relevance_score": getattr(entry, 'relevance_score', 0.5)
+                }
+                sources.append(source)
         
         # Sort by relevance score
         sources.sort(key=lambda x: x.get('relevance_score', 0), reverse=True)
         
-        return sources[:3]  # Return top 3 most relevant sources
+        return sources[:3]  # Return top 3 most relevant sources with URLs
