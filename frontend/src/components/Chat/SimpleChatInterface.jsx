@@ -29,10 +29,79 @@ const SimpleChatInterface = () => {
   // Check for URL parameter and populate input field
   useEffect(() => {
     const questionFromUrl = searchParams.get('q');
+    const autoSend = searchParams.get('auto');
+    
     if (questionFromUrl) {
-      setMessage(decodeURIComponent(questionFromUrl.replace(/\+/g, ' ')));
+      const decodedQuestion = decodeURIComponent(questionFromUrl.replace(/\+/g, ' '));
+      setMessage(decodedQuestion);
+      
+      // Auto-send if auto=true parameter is present
+      if (autoSend === 'true' && currentSessionId) {
+        setTimeout(() => {
+          // Trigger the send automatically
+          handleAutoSend(decodedQuestion);
+        }, 500); // Small delay to ensure session ID is set
+      }
     }
-  }, [searchParams]);
+  }, [searchParams, currentSessionId]);
+
+  const handleAutoSend = async (messageToSend) => {
+    if (!messageToSend.trim() || !currentSessionId || isLoading) return;
+
+    const userMessage = {
+      id: Date.now(),
+      message: messageToSend.trim(),
+      timestamp: new Date().toISOString(),
+      isUser: true
+    };
+
+    setConversations(prev => [...prev, userMessage]);
+    setMessage(''); // Clear the input after auto-sending
+    setIsLoading(true);
+
+    try {
+      // Call actual backend API
+      const response = await axios.post(`${API}/chat/message`, {
+        message: messageToSend.trim(),
+        session_id: currentSessionId
+      });
+
+      const aiResponse = {
+        id: response.data.id,
+        message: response.data.response,
+        timestamp: response.data.timestamp,
+        isUser: false,
+        sources: response.data.sources || []
+      };
+
+      setConversations(prev => [...prev, aiResponse]);
+      
+      toast({
+        title: "Response generated",
+        description: "Powered by ElevAIte | elevAIte.us",
+      });
+
+    } catch (error) {
+      console.error('Error sending auto message:', error);
+      const errorResponse = {
+        id: Date.now() + 1,
+        message: "I apologize, but I'm having trouble connecting right now. Please try again in a moment.",
+        timestamp: new Date().toISOString(),
+        isUser: false,
+        sources: []
+      };
+
+      setConversations(prev => [...prev, errorResponse]);
+      
+      toast({
+        title: "Connection Error",
+        description: "Please check your connection and try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
