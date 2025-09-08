@@ -293,13 +293,13 @@ const SimpleChatInterface = () => {
         <div className="p-4 max-w-4xl mx-auto">
           {conversations.length === 0 ? (
             <div className="text-center py-12">
-              <div className="flex justify-center mb-6">
+              <Link to="/" className="inline-block hover:opacity-80 transition-opacity">
                 <img 
                   src="/zerobugs-stacked-logo.png" 
                   alt="ZeroBugs" 
-                  className="h-20 w-auto"
+                  className="h-20 w-auto cursor-pointer mx-auto mb-6"
                 />
-              </div>
+              </Link>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">
                 Welcome to ZeroBugs Assistant
               </h3>
