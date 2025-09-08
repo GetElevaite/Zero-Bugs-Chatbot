@@ -171,6 +171,17 @@ const SimpleChatInterface = () => {
     }
   };
 
+  const handleSuggestedQuestionClick = async (question) => {
+    if (isLoading) return;
+    
+    setMessage(question);
+    
+    // Auto-send the suggested question
+    setTimeout(() => {
+      handleAutoSend(question);
+    }, 100);
+  };
+
   const MessageBubble = ({ conv }) => (
     <div className={`flex gap-3 mb-6 ${conv.isUser ? 'flex-row-reverse' : 'flex-row'}`}>
       {/* Avatar */}
