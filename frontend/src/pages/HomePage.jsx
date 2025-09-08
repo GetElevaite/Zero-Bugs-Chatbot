@@ -69,10 +69,12 @@ const HomePage = () => {
 
           {/* Chat Input Box */}
           <div className="max-w-2xl mx-auto mb-8">
-            <form className="flex gap-2">
+            <form onSubmit={handleSubmit} className="flex gap-2">
               <input
                 type="text"
                 placeholder="Ask about safe pest control solutions..."
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
                 className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
                 id="homepage-chat-input"
               />
