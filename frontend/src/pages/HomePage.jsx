@@ -87,26 +87,26 @@ const HomePage = () => {
 
           {/* Sample Questions - Horizontal Row */}
           <div className="flex flex-wrap gap-3 justify-center max-w-4xl mx-auto mb-16">
-            <Link to="/chat?q=How+long+does+ZeroBugs+treatment+last%3F&auto=true" className="block">
+            <a href="/chat?q=How+long+does+ZeroBugs+treatment+last%3F&auto=true" >
               <button className="px-4 py-2 bg-gray-100 hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all text-sm font-medium text-gray-700 hover:text-emerald-700">
                 How long does ZeroBugs treatment last?
               </button>
-            </Link>
-            <Link to="/chat?q=Can+ZeroBugs+help+with+ant+problems%3F&auto=true" className="block">
+            </a>
+            <a href="/chat?q=Can+ZeroBugs+help+with+ant+problems%3F&auto=true" >
               <button className="px-4 py-2 bg-gray-100 hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all text-sm font-medium text-gray-700 hover:text-emerald-700">
                 Can ZeroBugs help with ant problems?
               </button>
-            </Link>
-            <Link to="/chat?q=What+makes+ZeroBugs+different+from+sprays%3F&auto=true" className="block">
+            </a>
+            <a href="/chat?q=What+makes+ZeroBugs+different+from+sprays%3F&auto=true" >
               <button className="px-4 py-2 bg-gray-100 hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all text-sm font-medium text-gray-700 hover:text-emerald-700">
                 What makes ZeroBugs different from sprays?
               </button>
-            </Link>
-            <Link to="/chat?q=Is+ZeroBugs+effective+against+bed+bugs%3F&auto=true" className="block">
+            </a>
+            <a href="/chat?q=Is+ZeroBugs+effective+against+bed+bugs%3F&auto=true" >
               <button className="px-4 py-2 bg-gray-100 hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg transition-all text-sm font-medium text-gray-700 hover:text-emerald-700">
                 Is ZeroBugs effective against bed bugs?
               </button>
-            </Link>
+            </a>
           </div>
         </div>
       </main>
