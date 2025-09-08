@@ -44,17 +44,17 @@ const SimpleWidget = () => {
           }`}>
             {/* Widget Header */}
             <div className="bg-emerald-600 text-white p-3 rounded-t-lg flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
                 <img 
                   src="/zerobugs-horizontal-logo.png" 
                   alt="ZeroBugs" 
-                  className="h-4 w-auto brightness-0 invert"
+                  className="h-4 w-auto brightness-0 invert cursor-pointer"
                 />
                 <div>
                   <h3 className="font-semibold text-sm">AI Assistant</h3>
                   <p className="text-xs text-emerald-100">Ask about pest control</p>
                 </div>
-              </div>
+              </Link>
               <div className="flex items-center gap-1">
                 <Button
                   onClick={minimizeWidget}
