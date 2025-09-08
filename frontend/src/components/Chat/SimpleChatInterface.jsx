@@ -210,18 +210,18 @@ const SimpleChatInterface = () => {
             <div className="leading-relaxed prose prose-sm max-w-none prose-gray">
               <ReactMarkdown
                 components={{
-                  // Custom components for better styling
-                  h1: ({children}) => <h1 className="text-lg font-bold mb-2 text-gray-800">{children}</h1>,
-                  h2: ({children}) => <h2 className="text-base font-bold mb-2 text-gray-800">{children}</h2>,
-                  h3: ({children}) => <h3 className="text-sm font-bold mb-1 text-gray-800">{children}</h3>,
-                  p: ({children}) => <p className="mb-2 text-gray-800">{children}</p>,
-                  ul: ({children}) => <ul className="mb-2 pl-4">{children}</ul>,
-                  ol: ({children}) => <ol className="mb-2 pl-4">{children}</ol>,
+                  // Custom components for better styling and spacing
+                  h1: ({children}) => <h1 className="text-lg font-bold mb-3 text-gray-800">{children}</h1>,
+                  h2: ({children}) => <h2 className="text-base font-bold mb-3 mt-4 text-gray-800">{children}</h2>,
+                  h3: ({children}) => <h3 className="text-sm font-bold mb-2 mt-3 text-gray-800">{children}</h3>,
+                  p: ({children}) => <p className="mb-3 text-gray-800 leading-relaxed">{children}</p>,
+                  ul: ({children}) => <ul className="mb-3 pl-4 space-y-1">{children}</ul>,
+                  ol: ({children}) => <ol className="mb-3 pl-4 space-y-1">{children}</ol>,
                   li: ({children}) => <li className="mb-1 text-gray-800">{children}</li>,
                   strong: ({children}) => <strong className="font-bold text-gray-900">{children}</strong>,
                   em: ({children}) => <em className="italic text-gray-800">{children}</em>,
                   code: ({children}) => <code className="bg-gray-200 px-1 py-0.5 rounded text-sm font-mono text-gray-800">{children}</code>,
-                  blockquote: ({children}) => <blockquote className="border-l-4 border-gray-300 pl-3 italic text-gray-700 my-2">{children}</blockquote>
+                  blockquote: ({children}) => <blockquote className="border-l-4 border-gray-300 pl-3 italic text-gray-700 my-3">{children}</blockquote>
                 }}
               >
                 {conv.message}
